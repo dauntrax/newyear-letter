@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Georgia', serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #333;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    .instruction {
+        color: #fff;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+
+    /* Envelope */
+    .envelope {
+        width: 300px;
+        height: 200px;
+        position: relative;
+        background: #f5f5f5;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.6s ease;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .envelope:hover {
+        transform: scale(1.03);
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #e6e6e6;
+        clip-path: polygon(0 0, 50% 55%, 100% 0);
+        transform-origin: top;
+        transition: transform 1s ease;
+        z-index: 3;
+    }
+
+    .letter {
+        position: absolute;
+        width: 90%;
+        height: 90%;
+        background: #fff;
+        top: 5%;
+        left: 5%;
+        padding: 25px;
+        overflow-y: auto;
+        border-radius: 4px;
+        transform: translateY(40%);
+        opacity: 0;
+        transition: all 1s ease;
+        z-index: 1;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .letter p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .signature {
+        margin-top: 20px;
+        font-style: italic;
+        text-align: right;
+    }
+
+    /* Open State */
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .letter {
+        transform: translateY(0);
+        opacity: 1;
+        z-index: 5;
+    }
+
+    footer {
+        margin-top: 30px;
+        color: #ccc;
+        font-size: 0.85rem;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="instruction">Click the envelope 💌</div>
+
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="flap"></div>
+
+        <div class="letter">
+            <p><strong>Thank you for existing in my 2025.</strong></p>
+
+            <p>
+                In ways you may not know, you became part of who I am as this year closes.
+                With you, I gathered memories I will carry gently,
+                and found more reasons to choose life, love, and staying.
+            </p>
+
+            <p>
+                If I stumbled, if I fell short, I ask for forgiveness
+                before this year finally lets go of us.
+                I hope our paths continue to meet—
+                in the next year, and in all the quiet years after.
+            </p>
+
+            <p>
+                You will always be a piece of me.<br>
+                <strong>Happy New Year ✨</strong>
+            </p>
+
+            <div class="signature">
+                — Gov, Tiyoo, One.
+            </div>
+        </div>
+    </div>
+
+    <footer>Made with love for the New Year</footer>
+</div>
+
+<script>
+    function openEnvelope(el) {
+        el.classList.toggle("open");
+    }
+</script>
+</body>
+</html>
